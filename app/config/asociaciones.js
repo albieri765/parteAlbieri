@@ -64,15 +64,15 @@ db.Producto.belongsTo( db.Tienda, {
     as: 'tienda' 
 });
 
-// Tienda M - M Usuario
+// Tienda M - 1 Usuario
 db.Tienda.hasMany(db.Usuario, {
     foreignKey: 'tienda_id',
-    
+
 });
 
 db.Usuario.belongsTo(db.Tienda, {
     foreignKey: 'tienda_id',
-    as: 'tienda' // Ahora puedes hacer usuario.getTienda()
+    as: 'tienda'
 });
 
 db.ROLES = ['super_admin', 'user_tienda', 'admin_tienda'];

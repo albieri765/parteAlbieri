@@ -1,5 +1,11 @@
 import db from './asociaciones.js'; // registra asociaciones entre modelos
 
+/**
+ * Sincroniza la base de datos con las definiciones de los modelos.
+ * @param {Object} [options] - Opciones para la sincronización.
+ * @param {boolean} [options.force=false] - Si es true, se eliminaron las tablas existentes y se recrean.
+ * @returns {Promise<void>} - Promesa que se resuelve cuando se completa la sincronización.
+ */
 export async function syncDatabase({ force = false } = {}) {
     try {
         console.log(`Iniciando sync de la BD (force=${force})...`);
