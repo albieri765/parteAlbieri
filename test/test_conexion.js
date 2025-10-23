@@ -1,4 +1,4 @@
-import sequelize from '../app/db.js';
+import sequelize from '../app/config/db.js';
 
 (async () => {
     try {
