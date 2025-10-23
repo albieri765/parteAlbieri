@@ -1,17 +1,14 @@
-export default (sequelize, DataTypes) => {
+export default (sequelize, Sequelize) => {
   const Tienda = sequelize.define('Tienda', {
+    id: {
+      type: Sequelize.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
     nombre_tienda: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false,
       unique: true
-    },
-    ruc: {
-      type: DataTypes.STRING,
-      unique: true
-    },
-    producto_id: {
-      type: DataTypes.INTEGER,
-      allowNull: false
     }
   });
   return Tienda;

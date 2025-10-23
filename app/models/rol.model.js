@@ -1,7 +1,12 @@
-export default (sequelize, DataTypes) => {
+export default (sequelize, Sequelize) => {
   const Rol = sequelize.define('Rol', {
+    id: {
+      type: Sequelize.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
     nombre: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false,
       unique: true
     }

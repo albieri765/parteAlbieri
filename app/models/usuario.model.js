@@ -1,7 +1,7 @@
-export default (sequelize, DataTypes) => {
+export default (sequelize, Sequelize) => {
   const Usuario = sequelize.define('Usuario', {
     email: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false,
       unique: true,
       validate: {
@@ -9,21 +9,8 @@ export default (sequelize, DataTypes) => {
       }
     },
     password_hash: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false
-    },
-    // Aquí se declaran las claves foráneas
-    rol_id: {
-      type: DataTypes.INTEGER,
-      allowNull: false
-    },
-    tienda_id: {
-      type: DataTypes.INTEGER,
-      allowNull: true // Nulo para el 'superadmin'
-    },
-    producto_id: {
-      type: DataTypes.INTEGER,
-      allowNull: true // Nulo para el 'superadmin'
     }
   });
   return Usuario;

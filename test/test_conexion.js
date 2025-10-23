@@ -1,12 +1,12 @@
-import pool from '../app/db.js';
+import sequelize from '../app/db.js';
+
 (async () => {
     try {
-        await pool.query('SELECT 1 + 1 AS solution');
-        console.log('Connected to the database');
-        process.exit(0);
+        await sequelize.authenticate();
+        console.log('✅ Conexión establecida correctamente.');
     } catch (error) {
-        console.error('Error connecting to the database:', error);
-        process.exit(1);
+        console.error('❌ Error al conectar con la base de datos:', error);
+    } finally {
+        await sequelize.close();
     }
 })();
-

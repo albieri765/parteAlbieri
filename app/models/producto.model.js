@@ -1,33 +1,20 @@
-module.exports = (sequelize, DataTypes) => {
+export default (sequelize, Sequelize) => {
   const Producto = sequelize.define('Producto', {
     codigo_barras: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false
     },
     nombre: {
-      type: DataTypes.STRING,
+      type: Sequelize.STRING,
       allowNull: false
     },
     precio: {
-      type: DataTypes.DECIMAL(10, 2),
+      type: Sequelize.DECIMAL(10, 2),
       allowNull: false
     },
     stock: {
-      type: DataTypes.INTEGER,
+      type: Sequelize.INTEGER,
       defaultValue: 0
-    },
-    // Aquí se declaran las claves foráneas
-    tienda_id: {
-      type: DataTypes.INTEGER,
-      allowNull: false
-    },
-    categoria_id: {
-      type: DataTypes.INTEGER,
-      allowNull: true // Un producto puede no tener categoría
-    },
-    creado_por_usuario_id: {
-      type: DataTypes.INTEGER,
-      allowNull: true // Nulo si el sistema lo crea, etc.
     }
   });
   return Producto;

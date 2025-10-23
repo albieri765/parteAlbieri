@@ -1,13 +1,14 @@
-export default (sequelize, DataTypes) => {
+export default (sequelize, Sequelize) => {
     const Categoria = sequelize.define('Categoria', {
+        id: {
+            type: Sequelize.INTEGER,
+            primaryKey: true,
+            autoIncrement: true
+        },
         nombre: {
-            type: DataTypes.STRING,
+            type: Sequelize.STRING,
             allowNull: false,
             unique: true
-        },
-        producto_id: {
-            type: DataTypes.INTEGER,
-            allowNull: false
         }
     });
     return Categoria;
