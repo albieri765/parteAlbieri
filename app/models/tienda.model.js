@@ -9,7 +9,11 @@ export default (sequelize, Sequelize) => {
       type: Sequelize.STRING,
       allowNull: false,
       unique: true
-    }
+    },
+    creado_por: {
+      type: Sequelize.INTEGER,
+      allowNull: true
+    },
   });
   return Tienda;
 };

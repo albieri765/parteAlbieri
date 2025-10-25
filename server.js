@@ -1,0 +1,46 @@
+import express from 'express';
+import cors from 'cors';
+import 'dotenv/config';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+const inicializarDB = async () => {
+    try {
+        // Sincroniza los modelos con la base de datos
+        // force: true -> BORRA todo y recrea. Usar solo en desarrollo.
+        // alter: true -> Intenta migrar los cambios.
+        await db.sequelize.sync({ alter: true }); //
+        console.log('✅ Base de datos sincronizada.');
+
+        // --- Seeding de Roles (Paso inicial) ---
+        const Rol = db.Role;
+        const count = await Rol.count();
+        if (count === 0) {
+            console.log('No hay roles. Creando roles iniciales...');
+            // Usa los roles que definiste en asociaciones.js
+            await Rol.bulkCreate([
+                { nombre: db.ROLES[0] }, // 'super_admin'
+                { nombre: db.ROLES[1] }, // 'user_tienda'
+                { nombre: db.ROLES[2] }  // 'admin_tienda'
+            ]);
+            console.log('✅ Roles creados.');
+
+            // Aquí deberías crear tu primer usuario Super Admin manualmente
+            // (o tener una ruta de registro especial para ello)
+        }
+
+    } catch (error) {
+        console.error('❌ Error al inicializar la base de datos:', error);
+    }
+}
+
+app.listen(port, () => {
+    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    inicializarDB();
+});
