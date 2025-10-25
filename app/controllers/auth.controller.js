@@ -131,4 +131,8 @@ export const getProfile = async (req, res) => {
     });
 }
 
-export const logout = async (req, res) => {}
+export const logout = async (req, res) => {
+    // No hay nada que hacer en el backend con un JWT stateless.
+    // El frontend debe destruir el token en su almacenamiento local.
+    res.json({ msg: 'Logout exitoso. El cliente debe borrar el token.' });
+}
