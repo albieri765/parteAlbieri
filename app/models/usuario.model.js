@@ -15,6 +15,10 @@ export default (sequelize, Sequelize) => {
     activo: {
       type: Sequelize.BOOLEAN,
       defaultValue: true
+    },
+    tiendaId: {
+      type: Sequelize.INTEGER,
+      allowNull: false
     }
   });
   return Usuario;

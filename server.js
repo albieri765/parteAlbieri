@@ -1,8 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import db from './app/config/asociaciones.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -25,9 +24,10 @@ const inicializarDB = async () => {
             console.log('No hay roles. Creando roles iniciales...');
             // Usa los roles que definiste en asociaciones.js
             await Rol.bulkCreate([
-                { nombre: db.ROLES[0] }, // 'super_admin'
-                { nombre: db.ROLES[1] }, // 'user_tienda'
-                { nombre: db.ROLES[2] }  // 'admin_tienda'
+                { nombre: db.ROLES[0] },  // 'super_admin'
+                { nombre: db.ROLES[1] },  // 'admin_tienda'
+                { nombre: db.ROLES[2] },  // 'admin_tienda_secundario' 
+                { nombre: db.ROLES[3] },  // 'user_tienda'
             ]);
             console.log('✅ Roles creados.');
 

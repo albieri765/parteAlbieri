@@ -19,6 +19,14 @@ export default (sequelize, Sequelize) => {
     tiendaId: {
       type: Sequelize.INTEGER,
       allowNull: false
+    },
+    categoriaId: {
+      type: Sequelize.INTEGER,
+      allowNull: false
+    },
+    usuarioId: {
+      type: Sequelize.INTEGER,
+      allowNull: true
     }
   });
   return Producto;
