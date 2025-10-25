@@ -73,3 +73,7 @@ export const register = async (req, res) => {
         res.status(500).json({ msg: 'Hable con el administrador' });
     }   
 }
+
+// crear admin_tienda para super_admin
+
+// crear admin_tienda_secundario para admin_tienda

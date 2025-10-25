@@ -44,3 +44,23 @@ export const esAdminTienda = (req, res, next) => {
     }
     next();
 }
+
+export const esAdminTiendaSecundario = (req, res, next) => {
+    if (!req.usuario) {
+        return res.status(500).json({ msg: 'Se quiere verificar el rol sin validar el token primero' });
+    }
+    if (!req.usuario_roles.includes('admin_tienda_secundario')) { // [cite: 22]
+        return res.status(403).json({ msg: 'Acceso denegado. Se requiere rol de Administrador de Tienda Secundario.' });
+    }
+    next();
+}
+
+export const esUserTienda = (req, res, next) => {
+    if (!req.usuario) {
+        return res.status(500).json({ msg: 'Se quiere verificar el rol sin validar el token primero' });
+    }
+    if (!req.usuario_roles.includes('empleado_tienda')) { // [cite: 22]
+        return res.status(403).json({ msg: 'Acceso denegado. Se requiere rol de Usuario de Tienda.' });
+    }
+    next();
+}

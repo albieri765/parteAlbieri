@@ -9,6 +9,10 @@ export default (sequelize, Sequelize) => {
             type: Sequelize.STRING,
             allowNull: false,
             unique: true
+        },
+        tiendaId: {
+            type: Sequelize.INTEGER,
+            allowNull: false
         }
     });
     return Categoria;

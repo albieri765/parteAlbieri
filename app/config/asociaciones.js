@@ -75,6 +75,18 @@ db.Usuario.belongsTo(db.Tienda, {
     as: 'tienda'
 });
 
+// Tienda 1 - N Categoria
+db.Tienda.hasMany(db.Categoria, { 
+    foreignKey: 'tiendaId', 
+    as: 'categorias' 
+});
+
+db.Categoria.belongsTo(db.Tienda, { 
+    foreignKey: 'tiendaId', 
+    as: 'tienda' 
+});
+
+
 db.ROLES = [
   'super_admin',
   'admin_tienda',

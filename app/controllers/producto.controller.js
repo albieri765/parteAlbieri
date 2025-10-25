@@ -60,3 +60,10 @@ export const obtenerTodosLosProductos = async (req, res) => {
 }
 
 // Obtener producto por Id para 'super_admin'
+
+// Crear producto para 'admin_tienda' 'user_tienda' 'admin_tienda_secundario'
+
+// Actualizar producto para 'admin_tienda' 'user_tienda' 'admin_tienda_secundario'
+
+// Eliminar producto para 'admin_tienda''admin_tienda_secundario'
+
