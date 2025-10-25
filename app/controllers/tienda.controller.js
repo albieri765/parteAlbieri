@@ -77,7 +77,7 @@ export const deleteTienda = async (req, res) => {
         if (!tienda) return res.status(404).json({ msg: 'Tienda no encontrada' });
 
         await Producto.destroy({ where: { tiendaId: id } });
-        await Usuario.destroy({ where: { tienda_id: id } });
+        await Usuario.destroy({ where: { tiendaId: id } });
         await tienda.destroy();
 
         res.json({ msg: 'Tienda y datos asociados eliminados' });
@@ -92,7 +92,7 @@ export const deleteTienda = async (req, res) => {
 export const getUsuariosByTienda = async (req, res) => {
     try {
         const { id } = req.params;
-        const usuarios = await Usuario.findAll({ where: { tienda_id: id } });
+        const usuarios = await Usuario.findAll({ where: { tiendaId: id } });
         res.json(usuarios);
     } catch (error) {
         console.error(error);

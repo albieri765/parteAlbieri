@@ -88,10 +88,10 @@ db.Categoria.belongsTo(db.Tienda, {
 
 
 db.ROLES = [
-  'super_admin',
-  'admin_tienda',
-  'admin_tienda_secundario',
-  'empleado_tienda'
+    'super_admin',
+    'admin_tienda',
+    'admin_tienda_secundario',
+    'empleado_tienda'
 ];
 
 export default db;
