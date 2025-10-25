@@ -2,12 +2,22 @@ import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
 import db from './app/config/asociaciones.js';
+import authRoutes from './app/routes/auth.routes.js';
+import tiendaRoutes from './app/routes/tienda.routes.js';
+import productoRoutes from './app/routes/producto.routes.js';
+import categoriaRoutes from './app/routes/categoria.routes.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use('/auth', authRoutes);
+app.use('/tiendas', tiendaRoutes);
+app.use('/productos', productoRoutes);
+app.use('/categorias', categoriaRoutes);
 
 const inicializarDB = async () => {
     try {
@@ -41,6 +51,6 @@ const inicializarDB = async () => {
 }
 
 app.listen(port, () => {
-    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    console.log(`🚀 Servidor corriendo en http://localhost:${port}`);
     inicializarDB();
 });
