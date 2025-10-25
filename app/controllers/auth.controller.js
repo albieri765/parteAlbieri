@@ -46,4 +46,30 @@ export const login = async (req, res) => {
     }
 }
 
-// ... aquí iría tu función de register() ...
+export const register = async (req, res) => {
+    // verificar si el usuario es un admin_tienda antes de crear un nuevo usuario
+
+    const { email, password, tienda_id } = req.body;
+
+    // Verificar si el correo existe
+    const existeEmail = await Usuario.findOne({ where: { email } });
+    if (existeEmail) {
+        return res.status(400).json({ msg: 'El correo ya existe' });
+    }
+
+    // Asignar roles al usuario
+    const roles = ['user_tienda', 'admin_tienda'];
+
+    // Encriptar contraseña
+    const salt = bcrypt.genSaltSync();
+    const password_hash = bcrypt.hashSync(password, salt);
+
+    // Crear un nuevo usuario
+    try {
+        const usuario = await Usuario.create({ email, password_hash, tienda_id });
+        res.json({ usuario });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ msg: 'Hable con el administrador' });
+    }   
+}

@@ -11,6 +11,10 @@ export default (sequelize, Sequelize) => {
     password_hash: {
       type: Sequelize.STRING,
       allowNull: false
+    },
+    activo: {
+      type: Sequelize.BOOLEAN,
+      defaultValue: true
     }
   });
   return Usuario;

@@ -10,7 +10,7 @@ export default (sequelize, Sequelize) => {
       allowNull: false,
       unique: true
     },
-    tienda_id: {
+    creado_por: {
       type: Sequelize.INTEGER,
       allowNull: true
     },

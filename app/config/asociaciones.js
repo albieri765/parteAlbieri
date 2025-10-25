@@ -66,15 +66,20 @@ db.Producto.belongsTo( db.Tienda, {
 
 // Tienda M - 1 Usuario
 db.Tienda.hasMany(db.Usuario, {
-    foreignKey: 'tienda_id',
-
+    foreignKey: 'tiendaId',
+    as: 'usuarios'
 });
 
 db.Usuario.belongsTo(db.Tienda, {
-    foreignKey: 'tienda_id',
+    foreignKey: 'tiendaId',
     as: 'tienda'
 });
 
-db.ROLES = ['super_admin', 'user_tienda', 'admin_tienda'];
+db.ROLES = [
+  'super_admin',
+  'admin_tienda',
+  'admin_tienda_secundario',
+  'empleado_tienda'
+];
 
 export default db;

@@ -15,6 +15,10 @@ export default (sequelize, Sequelize) => {
     stock: {
       type: Sequelize.INTEGER,
       defaultValue: 0
+    },
+    tiendaId: {
+      type: Sequelize.INTEGER,
+      allowNull: false
     }
   });
   return Producto;
