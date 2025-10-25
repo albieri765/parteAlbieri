@@ -5,7 +5,7 @@ import { generarJWT } from '../helpers/generar-jwt.js';
 const Usuario = db.Usuario;
 
 /**
- * Realiza el login de un usuario.
+ * Verifica credenciales, genera JWT con userId, role, tiendaId.
  * 
  * @param {Object} req - Request con datos de autenticación.
  * @param {Object} res - Response para el cliente.
@@ -74,6 +74,8 @@ export const register = async (req, res) => {
     }   
 }
 
-// crear admin_tienda para super_admin
+export const refreshToken = async (req, res) => {}
 
-// crear admin_tienda_secundario para admin_tienda
+export const getProfile = async (req, res) => {}
+
+export const logout = async (req, res) => {}
