@@ -1,8 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import db from './app/config/asociaciones.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
