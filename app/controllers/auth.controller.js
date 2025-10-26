@@ -4,7 +4,7 @@ import { generarJWT } from '../helpers/generar-jwt.js';
 
 const Usuario = db.Usuario;
 const Tienda = db.Tienda;
-const Rol = db.Role;
+const Role = db.Role;
 
 /**
  * Verifica credenciales, genera JWT con userId, role, tiendaId.
@@ -52,42 +52,44 @@ export const login = async (req, res) => {
         res.status(500).json({ msg: 'Hable con el administrador' });
     }
 }
-
 export const crearUsuario = async (req, res) => {
     try {
-        // Datos del usuario autenticado
-        const usuarioAuth = req.user; // Asignado por el middleware JWT
-        const { role, tiendaId: tiendaAuthId } = usuarioAuth;
+        // ✅ Datos del usuario autenticado
+        const usuarioAuth = req.usuario;
+        const rolesAuth = req.usuario_roles || [];
+        const tiendaAuthId = req.usuario_tienda_id;
 
-        // Datos del nuevo usuario
+        // ✅ Datos del nuevo usuario
         const { email, password, rolNombre, tiendaId } = req.body;
 
-        // --- 🔒 Validar permisos según el rol del creador ---
-        if (role === "super_admin") {
-        // Solo puede crear admins de tienda
+        if (rolesAuth.includes("super_admin")) {
+        // Solo puede crear admin_tienda
         if (rolNombre !== "admin_tienda") {
-            return res.status(403).json({ msg: "El super_admin solo puede crear admin_tienda." });
+            return res.status(403).json({
+            msg: "El super_admin solo puede crear admin_tienda.",
+            });
         }
 
-        // Validar que la tienda exista
-        const tienda = await Tienda.findByPk(tiendaId);
+        // Validar tienda
+        const tienda = await db.Tienda.findByPk(tiendaId);
         if (!tienda) {
             return res.status(400).json({ msg: "Tienda no encontrada." });
         }
 
-        // Crear usuario admin_tienda asignado a esa tienda
-        const existeEmail = await Usuario.findOne({ where: { email } });
+        // Crear admin_tienda
+        const existeEmail = await db.Usuario.findOne({ where: { email } });
         if (existeEmail) {
             return res.status(400).json({ msg: "El correo ya existe." });
         }
 
-        const rol = await Rol.findOne({ where: { nombre: "admin_tienda" } });
-        if (!rol) return res.status(400).json({ msg: "Rol admin_tienda no encontrado." });
+        const rol = await db.Role.findOne({ where: { nombre: "admin_tienda" } });
+        if (!rol)
+            return res.status(400).json({ msg: "Rol admin_tienda no encontrado." });
 
         const salt = bcrypt.genSaltSync();
         const password_hash = bcrypt.hashSync(password, salt);
 
-        const usuario = await Usuario.create({
+        const usuario = await db.Usuario.create({
             email,
             password_hash,
             tiendaId,
@@ -95,22 +97,27 @@ export const crearUsuario = async (req, res) => {
 
         await usuario.addRole(rol);
 
-        return res.status(201).json({ msg: "Admin tienda creado correctamente.", usuario });
+        return res.status(201).json({
+            msg: "Admin tienda creado correctamente.",
+            usuario,
+        });
         }
 
         // --- 🏪 Si el creador es un admin_tienda ---
-        if (role === "admin_tienda") {
+        if (rolesAuth.includes("admin_tienda")) {
         if (!["admin_tienda_secundario", "empleado_tienda"].includes(rolNombre)) {
-            return res.status(403).json({ msg: "Rol no permitido para admin_tienda." });
+            return res.status(403).json({
+            msg: "Rol no permitido para admin_tienda.",
+            });
         }
 
-        // Crear usuario dentro de la misma tienda del admin
-        const existeEmail = await Usuario.findOne({ where: { email } });
+        // Crear usuario dentro de su misma tienda
+        const existeEmail = await db.Usuario.findOne({ where: { email } });
         if (existeEmail) {
             return res.status(400).json({ msg: "El correo ya existe." });
         }
 
-        const rol = await Rol.findOne({ where: { nombre: rolNombre } });
+        const rol = await db.Role.findOne({ where: { nombre: rolNombre } });
         if (!rol) {
             return res.status(400).json({ msg: "Rol no encontrado." });
         }
@@ -118,23 +125,30 @@ export const crearUsuario = async (req, res) => {
         const salt = bcrypt.genSaltSync();
         const password_hash = bcrypt.hashSync(password, salt);
 
-        const usuario = await Usuario.create({
+        const usuario = await db.Usuario.create({
             email,
             password_hash,
-            tiendaId: tiendaAuthId, // 🔑 Mismo tenant del admin_tienda
+            tiendaId: tiendaAuthId, // 👈 usa la tienda del admin
         });
 
         await usuario.addRole(rol);
 
-        return res.status(201).json({ msg: "Usuario de tienda creado correctamente.", usuario });
+        return res.status(201).json({
+            msg: "Usuario de tienda creado correctamente.",
+            usuario,
+        });
         }
 
-        // --- 🚫 Si es otro rol, denegar ---
-        return res.status(403).json({ msg: "No tiene permisos para crear usuarios." });
-
+        // --- 🚫 Si es otro rol ---
+        return res
+        .status(403)
+        .json({ msg: "No tiene permisos para crear usuarios." });
     } catch (error) {
         console.error(error);
-        res.status(500).json({ msg: "Error en el servidor. Hable con el administrador." });
+        res.status(500).json({
+        msg: "Error en el servidor. Hable con el administrador.",
+        error,
+        });
     }
 };
 

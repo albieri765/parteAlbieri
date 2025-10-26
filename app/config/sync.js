@@ -10,7 +10,7 @@ export async function syncDatabase({ force = false } = {}) {
     try {
         console.log(`Iniciando sync de la BD (force=${force})...`);
         // use "force" to drop & recreate tablas, "alter" to ajustar sin perder datos
-        await db.sequelize.sync({ force, alter: !force });
+        await db.sequelize.sync({ force: false, alter: !force });
         console.log('Sincronización completada.');
     } catch (err) {
         console.error('Error al sincronizar la base de datos:', err);
