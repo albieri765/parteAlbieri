@@ -16,34 +16,42 @@ const Usuario = db.Usuario;
  */
 
 export const validarJWT = async (req, res, next) => {
-    const token = req.header('x-token');
+    let token = req.header('x-token');
+
+    if (!token) {
+        const authHeader = req.header('Authorization');
+        if (authHeader && authHeader.startsWith('Bearer ')) {
+            token = authHeader.split(' ')[1]; // Extrae solo el token
+        }
+    }
 
     if (!token) {
         return res.status(401).json({ msg: 'No hay token en la petición' });
     }
 
     try {
-        // 1. Verificar el token
-        const { uid, tienda_id, roles } = jwt.verify(token, process.env.JWT_SECRET);
+        
+        const { uid, tiendaId, roles } = jwt.verify(token, process.env.JWT_SECRET);
 
-        // 2. Leer el usuario de la BD (para tenerlo fresco)
         const usuario = await Usuario.findByPk(uid);
-
         if (!usuario) {
             return res.status(401).json({ msg: 'Token no válido - usuario no existe' });
         }
 
-        // 3. Adjuntar los datos del usuario al request
-        // Ahora, CUALQUIER ruta protegida tendrá acceso a req.usuario
-        req.usuario = usuario; 
-        req.usuario_id = uid;
-        req.usuario_tienda_id = tienda_id;
-        req.usuario_roles = roles; // Ej: ['admin_tienda']
+        if (!usuario.activo) {
+            return res.status(401).json({ msg: 'Token no válido - usuario inactivo' });
+        }
 
-        next(); // Continuar al siguiente middleware o controlador
+        req.usuario = usuario;
+        req.usuario_id = uid;
+        req.usuario_tienda_id = tiendaId;
+        req.usuario_roles = roles; // Ej: ['super_admin', 'admin_tienda']
+
+        // ✅ 4. Continuar
+        next();
 
     } catch (error) {
-        console.log(error);
-        res.status(401).json({ msg: 'Token no válido' });
+        console.error('❌ Error al validar token:', error.message);
+        return res.status(401).json({ msg: 'Token no válido' });
     }
-}
+};
