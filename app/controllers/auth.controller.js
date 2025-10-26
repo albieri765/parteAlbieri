@@ -33,7 +33,7 @@ export const login = async (req, res) => {
         const roles = rolesDB.map(rol => rol.nombre); // Ej: ['admin_tienda', 'user_tienda']
 
         // 4. Generar el JWT
-        const token = await generarJWT(usuario.id, usuario.tienda_id, roles);
+        const token = await generarJWT(usuario.id, usuario.tiendaId, roles);
 
         res.json({
             usuario: {

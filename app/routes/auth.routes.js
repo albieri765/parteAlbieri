@@ -4,6 +4,7 @@ import {
     login,
     refreshToken
 } from '../controllers/auth.controller.js';
+import { validarJWT } from '../middlewares/validarJWT.js';
 import { 
     esAdminTienda, 
     esAdminTiendaSecundario, 
@@ -12,7 +13,7 @@ import {
 const router = express.Router();
 
 router.post('/login', login);
-router.post('/refresh-token', refreshToken);
-router.post('/crear-usuario', [esAdminTienda, esAdminTiendaSecundario], crearUsuario);
+router.post('/refresh-token', validarJWT, refreshToken);
+router.post('/crear-usuario', [validarJWT, esAdminTienda, esAdminTiendaSecundario], crearUsuario);
 
 export default router;
