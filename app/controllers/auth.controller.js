@@ -92,7 +92,7 @@ export const crearUsuario = async (req, res) => {
         const usuario = await db.Usuario.create({
             email,
             password_hash,
-            tiendaId,
+            tiendaId: tiendaAuthId,
         });
 
         await usuario.addRole(rol);
